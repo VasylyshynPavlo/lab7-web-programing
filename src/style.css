@@ -1,0 +1,126 @@
+:root {
+  font: 16px/1.5 system-ui, 'Segoe UI', sans-serif;
+  color: #222222;
+  background: #f2f2f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f2f2;
+}
+
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 10px;
+  color: #111111;
+}
+
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.hero {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 8px;
+  display: block;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.offers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.offer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #eeeeee;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.price {
+  color: #555555;
+  font-size: 14px;
+}
+
+.actions {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+}
+
+button {
+  border: 1px solid #333333;
+  background: #333333;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.sold {
+  color: #777777;
+  font-size: 14px;
+}
+
+.message {
+  margin-top: 10px;
+  color: #0a6d1f;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+input,
+select {
+  padding: 6px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+.selected {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eeeeee;
+}
+
+.bookings {
+  margin: 0;
+  padding-left: 18px;
+}

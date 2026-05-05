@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relecloud - Бронювання на Місяць</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+      }
+      .app {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #dddddd;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      img {
+        max-width: 360px;
+        width: 100%;
+        border-radius: 8px;
+        display: block;
+        margin-bottom: 12px;
+      }
+      .offers {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .offer {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid #eeeeee;
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+      button {
+        border: 1px solid #333333;
+        background: #333333;
+        color: #ffffff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .form {
+        display: grid;
+        gap: 10px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+      }
+      input,
+      select {
+        padding: 6px 8px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+      }
+      .message {
+        margin-top: 10px;
+        color: #0a6d1f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <h1>{{ companyName }}: подорож на Місяць</h1>
+      <img :src="moonImage" alt="Подорож на Місяць" />
+
+      <div class="card">
+        <h2>Пропозиції</h2>
+        <ul class="offers">
+          <li v-for="offer in offers" :key="offer.id" class="offer">
+            <div>
+              <strong>{{ offer.name }}</strong>
+              <div>{{ offer.price }} $</div>
+            </div>
+            <div>
+              <div>Місць: {{ offer.seats }}</div>
+              <button v-if="offer.seats > 0" @click="pickOffer(offer.id)">
+                Забронювати
+              </button>
+              <span v-else>Немає місць</span>
+            </div>
+          </li>
+        </ul>
+        <p v-if="message" class="message">{{ message }}</p>
+      </div>
+
+      <div class="card">
+        <h2>Форма бронювання</h2>
+        <form class="form" @submit.prevent="submitBooking">
+          <label>
+            Ім'я
+            <input v-model="name" required />
+          </label>
+          <label>
+            Email
+            <input v-model="email" type="email" required />
+          </label>
+          <label>
+            Пропозиція
+            <select v-model="selectedOfferId">
+              <option v-for="offer in offers" :key="offer.id" :value="offer.id">
+                {{ offer.name }} — {{ offer.price }} $
+              </option>
+            </select>
+          </label>
+          <label>
+            Кількість місць
+            <input v-model.number="seats" type="number" min="1" required />
+          </label>
+          <button type="submit">Додати бронювання</button>
+        </form>
+
+        <div>
+          <h3>Обрана пропозиція</h3>
+          <p v-if="selectedOffer">
+            {{ selectedOffer.name }} — {{ selectedOffer.price }} $ (місць:
+            {{ selectedOffer.seats }})
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+      const { createApp, computed, ref } = Vue
+
+      createApp({
+        setup() {
+          const companyName = 'Relecloud'
+          const moonImage = './src/assets/hero.png'
+          const offers = ref([
+            { id: 'basic', name: 'Старт', price: 120000, seats: 4 },
+            { id: 'family', name: 'Сімейний', price: 180000, seats: 0 },
+            { id: 'vip', name: 'VIP', price: 260000, seats: 2 },
+          ])
+          const selectedOfferId = ref(offers.value[0].id)
+          const name = ref('')
+          const email = ref('')
+          const seats = ref(1)
+          const message = ref('')
+
+          const selectedOffer = computed(() =>
+            offers.value.find((offer) => offer.id === selectedOfferId.value),
+          )
+
+          function pickOffer(offerId) {
+            selectedOfferId.value = offerId
+            const offer = offers.value.find((item) => item.id === offerId)
+            message.value = offer ? `Обрано: ${offer.name}` : ''
+          }
+
+          function submitBooking() {
+            const offer = selectedOffer.value
+            if (!offer || offer.seats === 0) {
+              message.value = 'Немає місць для цієї пропозиції.'
+              return
+            }
+            message.value = 'Бронювання додано.'
+            name.value = ''
+            email.value = ''
+            seats.value = 1
+          }
+
+          return {
+            companyName,
+            moonImage,
+            offers,
+            selectedOfferId,
+            name,
+            email,
+            seats,
+            message,
+            selectedOffer,
+            pickOffer,
+            submitBooking,
+          }
+        },
+      }).mount('#app')
+    </script>
+  </body>
+</html>
